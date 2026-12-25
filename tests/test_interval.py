@@ -3,6 +3,7 @@
 import copy
 import datetime
 import pickle
+import sys
 import warnings
 from decimal import Decimal
 from fractions import Fraction
@@ -93,7 +94,7 @@ def test_properties_are_read_only():
     x = P.closed(0, 1)
     with pytest.raises(AttributeError, match="property 'lower' of 'Interval' object has no setter"):
         x.lower = 3
-    with pytest.raises(AttributeError, match="no __dict__ for setting new attributes"):
+    with pytest.raises(AttributeError, match="'Interval' object has no attribute 'foo'"):
         x.foo = 1
 
 
@@ -107,11 +108,19 @@ def test_missing_attribute_has_empty_message():
 def test_private_intervals_and_match():
     x = P.closed(0, 1) | P.open(2, 3)
     assert x._intervals == [Atomic(C, 0, 1, C), Atomic(O, 2, 3, O)]
-    match P.closed(0, 1):
-        case P.Interval(P.CLOSED, lo, hi, P.CLOSED):
-            assert (lo, hi) == (0, 1)
-        case _:
-            pytest.fail("no match")
+
+
+
+@pytest.mark.skipif(sys.version_info < (3, 10), reason="match statements need Python 3.10")
+def test_structural_pattern_matching():
+    code = (
+        "match P.closed(0, 1):\n"
+        "    case P.Interval(P.CLOSED, lo, hi, P.CLOSED):\n"
+        "        found = (lo, hi)\n"
+    )
+    ns = {"P": P}
+    exec(code, ns)
+    assert ns["found"] == (0, 1)
 
 
 def test_iteration_is_a_generator_and_indexing():
@@ -171,7 +180,7 @@ def test_pickle_subclass_without_hooks():
 
 
 def test_replace_and_apply_signatures():
-    with pytest.raises(TypeError, match=r"Interval.replace\(\) takes from 1 to 5 positional"):
+    with pytest.raises(TypeError, match=r"replace\(\) takes from 1 to 5 positional"):
         P.closed(0, 1).replace(1, 2, 3, 4, 5)
     with pytest.raises(TypeError, match="Unsupported return type <class 'int'> for 5"):
         P.closed(0, 1).apply(lambda x: 5)

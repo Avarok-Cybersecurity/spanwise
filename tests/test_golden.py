@@ -20,10 +20,18 @@ OVERRIDES = {
     "const-03665": ("'0.1.0'", "spanwise reports its own version"),
 }
 
-# Cases whose recorded outcome depends on the interpreter (the corpus was recorded on 3.13):
-# on other versions only the exception type is compared, never skipped. Empty today: no case
-# records an `re` error class name or a built-in message that differs across 3.9-3.14.
-INTERPRETER_DEPENDENT = set()
+# Cases whose recorded message is written by the interpreter itself and changed after 3.9 (the
+# corpus was recorded on 3.13): off 3.13 only the exception type is compared; nothing is skipped.
+# Verified: 3.10, 3.11, 3.12 and 3.14 match these messages exactly; 3.9 differs as noted.
+INTERPRETER_DEPENDENT = {
+    # Python 3.9 names a function without its class in argument errors ("replace() got ...").
+    "replace-02556", "replace-02561", "replace-02590", "replace-02596", "replace-02602",
+    "replace-02604", "replace-02614", "replace-02627", "replace-02643", "replace-02672",
+    "replace-02677", "replace-02704", "replace-02705",
+    "idict-04090", "idict-04108", "idict-04110",
+    # Python 3.9 says "a string or a number" where 3.10+ says "a string or a real number".
+    "const-03641",
+}
 STRICT = sys.version_info[:2] == (3, 13)
 
 
