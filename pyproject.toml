@@ -1,0 +1,48 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "spanwise"
+version = "0.1.0"
+description = "Intervals and interval dicts for Python, computed in Rust: a drop-in for portion 2.6.4"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE"]
+authors = [{ name = "Thomas Braun" }]
+keywords = ["interval", "intervals", "range", "set", "portion", "interval-dict", "interval-arithmetic", "rust"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://spanwise.avarok.net"
+Repository = "https://github.com/Avarok-Cybersecurity/spanwise"
+Documentation = "https://spanwise.avarok.net/docs/"
+Changelog = "https://github.com/Avarok-Cybersecurity/spanwise/blob/main/CHANGELOG.md"
+Issues = "https://github.com/Avarok-Cybersecurity/spanwise/issues"
+
+[tool.maturin]
+manifest-path = "crates/spanwise-py/Cargo.toml"
+python-source = "python"
+module-name = "spanwise._spanwise"
+features = ["pyo3/extension-module"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

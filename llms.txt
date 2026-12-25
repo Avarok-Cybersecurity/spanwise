@@ -1,0 +1,40 @@
+# spanwise
+
+> spanwise is a Python library of intervals and interval dictionaries: closed, open and half-open
+> intervals over any comparable values, unions, intersections, differences, complements,
+> containment, IntervalDict range maps, and string and data conversion. It is a drop-in
+> replacement for the Python package portion 2.6.4: the same API, results and subclass hooks.
+> portion's own test suite (246 tests) passes unmodified against it. It is an independent
+> implementation with a Rust core.
+
+Package: spanwise (import spanwise); PyPI https://pypi.org/project/spanwise/
+Version: 0.1.0
+License: MIT OR Apache-2.0
+Repository: https://github.com/Avarok-Cybersecurity/spanwise
+Website: https://spanwise.avarok.net
+Published by: Avarok Cybersecurity (https://github.com/Avarok-Cybersecurity)
+Python: CPython 3.9 or newer; Linux, macOS, Windows wheels; no runtime dependencies
+
+## Migrating from portion
+
+Change the import; nothing else.
+
+    import spanwise as P   # was: import portion as P
+
+Submodules map one to one (spanwise.interval, .const, .func, .io, .dict, .api). Differences a
+caller can notice are listed in docs/COMPAT.md (the version string, the pickle format, the
+IntervalDict view classes, re-initialisation with __init__).
+
+## Speed (GitHub-hosted runner, 4 vCPUs, Intel Xeon Platinum 8370C, Python 3.13, median of 5 processes)
+
+- 2,000 incremental unions (x = x | atomic): 72.0 ms vs portion 2.6.4 987 ms (13.7x);
+- X & Y on 10,000-atomic intervals: 3.26 ms vs 165 ms (50.7x); X - Y: 51.6x; ~X: 36.3x;
+- 10,000 IntervalDict.get calls on 2,000 entries: 3.70 ms vs 13.14 s;
+- to_string on 10,000 atomics: 1.6x (the smallest gain); from_string: 2.4x.
+Raw data in bench/results/.
+
+## Docs
+
+- README: https://github.com/Avarok-Cybersecurity/spanwise#readme
+- Compatibility, item by item: https://spanwise.avarok.net/docs/compat/
+- Design: https://spanwise.avarok.net/docs/design/

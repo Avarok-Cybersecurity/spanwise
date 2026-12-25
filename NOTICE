@@ -1,0 +1,15 @@
+spanwise
+Copyright 2026 Thomas Braun
+
+Licensed under either of the Apache License, Version 2.0 (LICENSE-APACHE) or the MIT
+licence (LICENSE-MIT), at your option.
+
+spanwise is an independent implementation of the public interface of the Python package
+portion 2.6.4. It was written in a clean room from a behavioural specification (docs/spec/,
+produced by black-box observation of the installed package and its public documentation:
+README, changelog and issue reports) and the Python documentation.
+
+spanwise contains no code from portion (LGPL-3.0-or-later) or from any other copyleft work;
+neither portion's source nor its tests were read by anyone writing spanwise. portion was used
+only as a black-box oracle in differential tests and benchmarks, and its own test suite is
+fetched at a pinned version when CI runs, never committed here.
