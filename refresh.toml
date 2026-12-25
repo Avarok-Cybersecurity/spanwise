@@ -1,0 +1,75 @@
+# GeoHarness's project-site generator (adapter project) reads this file: the values it cannot derive
+# from pyproject.toml, geoharness.toml, the generated .avarok/site.json or the committed benchmark
+# results. Reference: GeoHarness docs/project-sites.md.
+
+contact = "contact@avarok.net"
+manifest = "pyproject.toml"
+# Until spanwise is on PyPI, .avarok/site.json lists no package; remove this when it does.
+installCommand = "pip install spanwise"
+docsDirs = ["docs", "docs/design"]
+docsDescription = "The {name} documentation: item-by-item compatibility with {replaces.name} {replaces.version}, design notes, how identical results are proven and the benchmark method."
+homeCards = ["How it works", "What this does not prove"]
+
+[software]
+programmingLanguage = ["Python", "Rust"]
+applicationSubCategory = "Python library"
+
+[hero]
+headline = "The same intervals as {replaces.name}, {stat1} faster."
+lede = "Intervals and interval dictionaries for Python: the same Interval, IntervalDict, constructors, operators and results as portion 2.6.4, whose own test suite passes unmodified. A Rust core with sorted atomics and indexed lookups. MIT OR Apache-2.0."
+actions = [
+  { label = "Get started", href = "/#quick-start" },
+  { label = "See the benchmarks", href = "/#benchmarks" },
+]
+migration = [
+  "- import portion as P",
+  "+ import spanwise as P",
+]
+
+[[stats]]
+label = "faster on 2,000 incremental unions"
+sub = "{ours} vs {theirs} ms · portion 2.6.4 · x = x | atomic"
+from = { file = "bench/results/2026-12-25-github-ubuntu-24.04-x64.jsonl", key = "contender", where = { workload = "incremental-union" }, metric = "ms", ours = "spanwise", theirs = "portion", better = "lower" }
+
+[[stats]]
+label = "faster intersections of large intervals"
+sub = "{ours} vs {theirs} ms · X & Y, 10,000 atomics each"
+from = { file = "bench/results/2026-12-25-github-ubuntu-24.04-x64.jsonl", key = "contender", where = { workload = "intersection" }, metric = "ms", ours = "spanwise", theirs = "portion", better = "lower" }
+
+[[stats]]
+label = "on portion's own tests"
+sub = "portion 2.6.4's 246 tests pass unmodified against spanwise, in CI on every change"
+value = "0 fail"
+
+[bench]
+file = "bench/results/2026-12-25-github-ubuntu-24.04-x64.jsonl"
+key = "contender"
+where = { workload = "incremental-union" }
+metric = "ms"
+title = "2,000 incremental unions (x = x | atomic)"
+caption = "Median of {runs} processes on a GitHub-hosted runner ({machine}), Python {python}. Raw data is committed; the chart is generated from it."
+unit = "milliseconds, lower is better"
+rows = [
+  { match = "spanwise", label = "spanwise 0.1.0", ours = true },
+  { match = "portion", label = "portion 2.6.4", ours = false },
+]
+
+[[nav]]
+label = "Docs"
+href = "/docs/"
+
+[[nav]]
+label = "Benchmarks"
+href = "/#benchmarks"
+
+[[nav]]
+label = "Compatibility"
+href = "/docs/compat/"
+
+[[nav]]
+label = "GitHub"
+href = "{repo}"
+
+[[nav]]
+label = "PyPI"
+href = "{registry}"

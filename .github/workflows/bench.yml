@@ -13,6 +13,8 @@ on:
     branches-ignore: [main]
     paths:
       - "bench/**"
+      - "!bench/results/**"
+      - "!bench/charts.json"
       - ".github/workflows/bench.yml"
 
 permissions:
