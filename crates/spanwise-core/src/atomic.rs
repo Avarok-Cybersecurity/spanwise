@@ -107,6 +107,8 @@ pub trait Order<B, S> {
 
 /// The two subclass hooks: creating an atomic from loose bounds and deciding mergeability.
 pub trait Hooks<B, S, O: Order<B, S>> {
+    /// Named after the Python hook it stands for.
+    #[allow(clippy::wrong_self_convention)]
     fn from_atomic(&self, o: &O, a: Atomic<B, S>) -> Result<Pieces<B, S>, O::Error>;
     fn mergeable(&self, o: &O, a: &Atomic<B, S>, b: &Atomic<B, S>) -> Result<bool, O::Error>;
 }
