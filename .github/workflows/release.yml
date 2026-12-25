@@ -93,7 +93,7 @@ jobs:
           # pytest 9 needs Python 3.10; 8.4.2 is the last release for 3.9. setup-python has no
           # 3.9 for ubuntu-latest (26.04), so that row runs on 24.04.
           - { python: "3.9", pytest: "8.4.2", hypothesis: "6.141.1", os: ubuntu-24.04 }
-          - { python: "3.10", pytest: "9.2.0", hypothesis: "6.179.0", os: ubuntu-latest }
+          - { python: "3.10", pytest: "9.2.0", hypothesis: "6.168.5", os: ubuntu-latest }
           - { python: "3.11", pytest: "9.2.0", hypothesis: "6.179.0", os: ubuntu-latest }
           - { python: "3.12", pytest: "9.2.0", hypothesis: "6.179.0", os: ubuntu-latest }
           - { python: "3.13", pytest: "9.2.0", hypothesis: "6.179.0", os: ubuntu-latest }

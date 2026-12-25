@@ -88,9 +88,10 @@ jobs:
       - name: maturin develop into a venv, then run the tests
         shell: bash
         env:
-          # pytest 9 needs Python 3.10; 8.4.2 is the last release for 3.9 (hypothesis: 6.141.1).
+          # pytest 9 needs Python 3.10; 8.4.2 is the last release for 3.9. Hypothesis 6.141.1 is the
+          # last for 3.9 and 6.168.5 the last for 3.10 (6.169.0 onward need 3.11).
           PYTEST: ${{ matrix.python == '3.9' && '8.4.2' || '9.2.0' }}
-          HYPOTHESIS: ${{ matrix.python == '3.9' && '6.141.1' || '6.179.0' }}
+          HYPOTHESIS: ${{ matrix.python == '3.9' && '6.141.1' || matrix.python == '3.10' && '6.168.5' || '6.179.0' }}
         run: |
           set -euo pipefail
           python -m venv .venv
