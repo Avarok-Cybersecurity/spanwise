@@ -1,0 +1,15 @@
+REFRESH.md
+/target
+/.venv*
+__pycache__/
+*.so
+*.pyc
+/dist
+/build
+*.egg-info
+/.pytest_cache
+/.hypothesis
+/fuzz/target
+/fuzz/corpus
+/fuzz/artifacts
+/_site
