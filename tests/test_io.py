@@ -129,3 +129,20 @@ def test_public_surface():
     assert _PInf() is P.inf and _NInf() is -P.inf and -(-P.inf) is P.inf
     with pytest.raises(ValueError, match="The truth value of a bound is ambiguous."):
         bool(P.CLOSED)
+
+
+def test_open_patterns_that_extend_the_closed_ones():
+    # left_open is tried before left_closed (and right_open before right_closed), so a
+    # left_open that begins with left_closed still wins; '<!!>' is the empty interval.
+    lit = dict(left_open="<!", left_closed="<", right_open="!>", right_closed=">")
+    pat = {k: re.escape(v) for k, v in lit.items()}
+    assert repr(P.from_string("<!1-2!>", int, sep="-", **pat)) == "(1,2)"
+    assert repr(P.from_string("<!1-2>", int, sep="-", **pat)) == "(1,2]"
+    assert repr(P.from_string("<1-2!>", int, sep="-", **pat)) == "[1,2)"
+    assert repr(P.from_string("<!!>", int, **pat)) == "()"
+    cases = [P.closed(0, 1), P.open(0, 1), P.closedopen(0, P.inf), P.singleton(3), P.empty(),
+             P.closed(0, 1) | P.open(2, 3), P.open(-P.inf, P.inf)]
+    for x in cases:
+        s = P.to_string(x, sep=" - ", disj=" or ", pinf="+oo", ninf="-oo", **lit)
+        back = P.from_string(s, int, sep=" - ", disj=" or ", pinf=r"\+oo", ninf="-oo", **pat)
+        assert back == x, s

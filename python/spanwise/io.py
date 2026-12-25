@@ -23,7 +23,7 @@ def from_string(string, conv, *, bound=r".+?", disj=r" ?\| ?", sep=r", ?",
     """
     re_left = "((?P<sw_lo>{})|(?P<sw_lc>{}))".format(left_open, left_closed)
     re_right = "((?P<sw_ro>{})|(?P<sw_rc>{}))".format(right_open, right_closed)
-    re_bounds = "((?P<sw_lower>({b}))(({s})(?P<sw_upper>({b})))?)?".format(b=bound, s=sep)
+    re_bounds = "((?P<sw_lower>({b}))(({s})(?P<sw_upper>({b})))?)??".format(b=bound, s=sep)
     re_atomic = re.compile(re_left + re_bounds + re_right)
     re_disj = None
 
