@@ -1,0 +1,21 @@
+{
+  "name": "spanwise",
+  "inputs": [],
+  "docs": ["README.md", "docs/design/05-bench.md"],
+  "series": ["spanwise", "portion"],
+  "workloads": [
+    { "id": "incremental-union", "what": "x = x | atomic, 2,000 times" },
+    { "id": "intersection", "what": "X & Y, 10,000 atomics each" },
+    { "id": "union", "what": "X | Y, 10,000 atomics each" },
+    { "id": "difference", "what": "X - Y, 10,000 atomics each" },
+    { "id": "complement", "what": "~X, 10,000 atomics" },
+    { "id": "build", "what": "Interval(*atoms), 10,000 atomics" },
+    { "id": "contains", "what": "10,000 value in X, 10,000 atomics" },
+    { "id": "dates-union", "what": "X | Y with datetime.date bounds, 10,000 atomics each" },
+    { "id": "idict-build", "what": "2,000 IntervalDict assignments, distinct values" },
+    { "id": "idict-get", "what": "10,000 IntervalDict.get on 2,000 entries" },
+    { "id": "from-string", "what": "from_string, 10,000 atomics" },
+    { "id": "to-string", "what": "to_string, 10,000 atomics" },
+    { "id": "small-ops", "what": "10,000 x (closed | closed) & open on tiny intervals" }
+  ]
+}

@@ -13,3 +13,4 @@ __pycache__/
 /fuzz/corpus
 /fuzz/artifacts
 /_site
+site-dist/

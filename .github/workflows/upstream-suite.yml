@@ -1,0 +1,58 @@
+name: upstream suite
+
+# Runs portion 2.6.4's own test suite, unmodified, against spanwise through the test-only
+# `portion` shim in compat/shim. The suite is cloned at the tag (commit checked) when the job
+# runs and is never committed. See compat/run-upstream-suite.sh. Target: 246 passed, nothing else.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  suite:
+    name: portion 2.6.4 tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every CPython portion 2.6.4 supports that setup-python provides.
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: python -m pip install maturin==1.17.0
+      - run: maturin build --release --locked -o dist
+      - name: install the built wheel into a venv without portion and run the suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/suite"
+          "$RUNNER_TEMP/suite/bin/python" -m pip install pytest==9.2.0 pytest-benchmark==5.3.1
+          "$RUNNER_TEMP/suite/bin/python" -m pip install --no-index --find-links dist spanwise
+          PYTHON="$RUNNER_TEMP/suite/bin/python" bash compat/run-upstream-suite.sh | tee "$RUNNER_TEMP/suite.log"
+          last="$(tail -n 1 "$RUNNER_TEMP/suite.log")"
+          if ! grep -Eq '^=+ 246 passed(,| in )' <<<"$last" || grep -Eq 'failed|error|skipped' <<<"$last"; then
+            echo "expected 246 passed and nothing else: $last"; exit 1
+          fi
+      - name: Summary
+        if: always()
+        run: tail -n 1 "$RUNNER_TEMP/suite.log" | tee -a "$GITHUB_STEP_SUMMARY"
