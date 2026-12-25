@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="spanwise: a drop-in replacement for portion 2.6">
+  <title>spanwise: a drop-in replacement for portion 2.6</title>
+  <rect width="1200" height="630" fill="#0b1415"/>
+  <svg x="80" y="96" width="176" height="176" viewBox="0 0 64 64">
+  <rect x="6" y="12" width="34" height="6" rx="1" fill="#4fd1c5"/>
+  <rect x="6" y="8" width="4" height="14" rx="1" fill="#4fd1c5"/>
+  <rect x="36" y="8" width="4" height="14" rx="1" fill="#4fd1c5"/>
+  <rect x="24" y="29" width="34" height="6" rx="1" fill="#fca5a5"/>
+  <rect x="24" y="25" width="4" height="14" rx="1" fill="#fca5a5"/>
+  <rect x="54" y="25" width="4" height="14" rx="1" fill="#fca5a5"/>
+  <rect x="6" y="46" width="52" height="6" rx="1" fill="#4fd1c5"/>
+  <rect x="6" y="42" width="4" height="14" rx="1" fill="#4fd1c5"/>
+  <rect x="54" y="42" width="4" height="14" rx="1" fill="#4fd1c5"/>
+  </svg>
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="296" y="215" font-size="108" font-weight="700" fill="#eef8f7">spanwise</text>
+    <text x="80" y="362" font-size="44" font-weight="600" fill="#eef8f7">A drop-in replacement for portion 2.6</text>
+    <text x="80" y="420" font-size="30" fill="#b6c9c7">Intervals and interval dicts for Python: same API, same results</text>
+    <text x="80" y="470" font-size="30" fill="#b6c9c7">A Rust core behind the Python module, sorted spans, no quadratic unions</text>
+    <text x="80" y="560" font-size="24" fill="#b6c9c7">MIT OR Apache-2.0 · github.com/Avarok-Cybersecurity/spanwise</text>
+  </g>
+</svg>

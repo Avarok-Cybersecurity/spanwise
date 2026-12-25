@@ -1,0 +1,9 @@
+{
+  "name": "spanwise",
+  "accent": { "light": "#0d7377", "dark": "#4fd1c5" },
+  "brand": { "light": "#b91c1c", "dark": "#fca5a5" },
+  "mark": {
+    "light": { "a": "#0d7377", "b": "#b91c1c" },
+    "dark": { "a": "#4fd1c5", "b": "#fca5a5" }
+  }
+}
