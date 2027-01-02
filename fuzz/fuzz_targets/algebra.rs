@@ -89,11 +89,12 @@ fn probes() -> impl Iterator<Item = B> {
 }
 
 fn normal(atoms: &[A]) -> bool {
-    atoms.windows(2).all(|w| {
-        w[0].lower <= w[1].lower && !plain_mergeable(&O, &w[0], &w[1]).unwrap()
-    }) && atoms.iter().all(|a| {
-        a.lower < a.upper || (a.lower == a.upper && a.left.is_closed() && a.right.is_closed())
-    })
+    atoms
+        .windows(2)
+        .all(|w| w[0].lower <= w[1].lower && !plain_mergeable(&O, &w[0], &w[1]).unwrap())
+        && atoms.iter().all(|a| {
+            a.lower < a.upper || (a.lower == a.upper && a.left.is_closed() && a.right.is_closed())
+        })
 }
 
 fuzz_target!(|data: &[u8]| {
