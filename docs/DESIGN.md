@@ -29,3 +29,12 @@ is in [COMPAT.md](COMPAT.md).
 - One source for each fact: the benchmark charts and tables are generated from the committed JSON
   Lines; the compatibility table names the test that checks each row.
 - Every check was shown to fail once against deliberately broken code before it was trusted.
+
+## Fuzzing
+
+`fuzz/` holds one cargo-fuzz target. It runs for two minutes on every change and for half an hour every week, with
+overflow checks on, from the seeds and what earlier runs collected.
+
+- `algebra`: two sets of intervals: normal form, and the laws of union, intersection, complement and difference against a linear scan.
+
+Without a target: bounds whose comparison fails, interval dictionaries, reading and writing text, and the Python layer.

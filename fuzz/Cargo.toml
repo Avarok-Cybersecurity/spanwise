@@ -9,7 +9,7 @@ license = "MIT OR Apache-2.0"
 cargo-fuzz = true
 
 [dependencies]
-libfuzzer-sys = "0.4"
+libfuzzer-sys = "=0.4.13"
 spanwise-core = { path = "../crates/spanwise-core" }
 
 # Not a member of the parent workspace.
